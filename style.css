@@ -1,12 +1,46 @@
+body {
+    overflow-x: hidden;
+}
+
 p {
-    font-family: Arial, sans-serif;
+    font-family: monospace;
     color: #ff0404;
     text-align: center;
-    animation: infinite 2s pulse;
+    font-size: 18px;
 }
+
 .title {
-    font-size: 24px;
+    font-family: cursive;
+    font-size: 36px;
     font-weight: bold;
     color: #333;
     text-align: center;
+    margin-bottom: 20px;
+}
+
+.blog-image {
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blog-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(255, 10, 10, 0.2);
+}
+
+.description-blog {
+    animation: slide-in 1.2s ease-out both;
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(100vw);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
