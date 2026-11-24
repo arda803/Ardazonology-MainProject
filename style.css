@@ -1,6 +1,8 @@
 p {
     font-family: Arial, sans-serif;
     color: #ff0404;
+    text-align: center;
+    animation: infinite 2s pulse;
 }
 .title {
     font-size: 24px;
