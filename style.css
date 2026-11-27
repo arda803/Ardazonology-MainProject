@@ -1,4 +1,5 @@
 body {
+    background-color: #f0f0f0;
     overflow-x: hidden;
 }
 
@@ -17,21 +18,50 @@ p {
     text-align: center;
     margin-bottom: 20px;
 }
+.description-blog {
+    font-family: monospace;
+    color: #333;
+    text-align: center;
+    font-size: 18px;
+}
+  .nav-link {
+    text-decoration: none;
+    color: #3300ff;
+    text-align: center;
+    font-family: monospace;
+    font-size: 20px;
+    transition: color 0.3s ease;
 
-.blog-image {
+  }
+.nav-link:hover {
+    color: #ff0000;
+}
+.navbar {
+    background-color: #ffffff97;
+    color: rgba(0, 255, 30, 0.322);
+    padding: 10px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.flower-image {
     display: block;
     margin: 0 auto;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 300px;
+    height: 300px;
+    margin-bottom: 20px;
 }
 
-.blog-image:hover {
+.flower-image:hover {
     transform: scale(1.1);
-    box-shadow: 0 4px 8px rgba(255, 10, 10, 0.2);
+    box-shadow: 0 4px 8px rgba(255, 0, 0, 0.622);
 }
 
-.description-blog {
-    animation: slide-in 1.2s ease-out both;
-}
+
 
 @keyframes slide-in {
     from {
@@ -43,4 +73,28 @@ p {
         transform: translateX(0);
         opacity: 1;
     }
+}
+.about-title {
+    font-family: cursive;
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.cards {
+  display: flex;
+  justify-content: center; 
+  gap: 20px;               
+}
+.cards div {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cards div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
 }
