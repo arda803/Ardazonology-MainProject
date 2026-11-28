@@ -1,6 +1,15 @@
 const tipText = document.querySelector("#eco-tip-text");
 const newTipButton = document.querySelector("#new-tip-button");
 
+const ecoTips = [
+  "Take a reusable water bottle with you to avoid single-use plastic.",
+  "Turn off lights when you leave a room to save electricity.",
+  "Try walking, cycling, or taking public transport for a short trip.",
+  "Use a reusable bag when you go shopping.",
+  "Save water by turning off the tap while brushing your teeth.",
+];
+let currentTipIndex = -1;
+
 const waveText = document.querySelector(".wave-rainbow");
 if (waveText) {
   const text = waveText.textContent;
@@ -17,21 +26,15 @@ if (waveText) {
   );
 }
 
-async function loadEcoTip() {
-  tipText.textContent = "Getting a tip...";
-  newTipButton.disabled = true;
-
-  try {
-    const response = await fetch("/api/tip");
-    if (!response.ok) throw new Error("Tip service is unavailable");
-    const data = await response.json();
-    tipText.textContent = data.tip;
-  } catch {
-    tipText.textContent = "Start the Python server to get an eco tip.";
-  } finally {
-    newTipButton.disabled = false;
+function showEcoTip() {
+  let nextTipIndex = Math.floor(Math.random() * ecoTips.length);
+  if (ecoTips.length > 1 && nextTipIndex === currentTipIndex) {
+    nextTipIndex = (nextTipIndex + 1) % ecoTips.length;
   }
+
+  currentTipIndex = nextTipIndex;
+  tipText.textContent = ecoTips[currentTipIndex];
 }
 
-newTipButton.addEventListener("click", loadEcoTip);
-loadEcoTip();
+newTipButton.addEventListener("click", showEcoTip);
+showEcoTip();
