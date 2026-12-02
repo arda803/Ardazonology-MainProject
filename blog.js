@@ -23,7 +23,7 @@ function showBlog(blog) {
   const link = document.createElement("a");
   link.className = "blog-link1";
   link.href = blog.url;
-  link.textContent = "Yazıyı oku";
+  link.textContent = "Read the full article";
 
   card.append(title, link);
   blogList.prepend(card);
@@ -32,19 +32,19 @@ function showBlog(blog) {
 // Sunucudan daha önce kaydedilen yazıları getirir.
 fetch("/api/blogs")
   .then((response) => {
-    if (!response.ok) throw new Error("Blog listesi yüklenemedi.");
+    if (!response.ok) throw new Error("Could not fetch blogs. Make sure the server is running.");
     return response.json();
   })
   .then((blogs) => blogs.forEach(showBlog))
   .catch(() => {
-    statusText.textContent = "Kayıtlı yazıları görmek için siteyi Python sunucusu üzerinden aç.";
+    statusText.textContent = "GitHub Pages does not run app.py. Blog creation works only while the Python server is running.";
   });
 
 // Formu Python sunucusuna gönderir; sunucu HTML sayfasını diske kaydeder.
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
-  statusText.textContent = "Yazı kaydediliyor…";
+  statusText.textContent = "Text saving...";
 
   try {
     const response = await fetch("/api/blogs", {
@@ -56,13 +56,13 @@ form.addEventListener("submit", async (event) => {
       }),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Yazı kaydedilemedi.");
+    if (!response.ok) throw new Error(result.error || "Text could not be saved.");
 
     showBlog(result);
     form.reset();
-    statusText.textContent = "Kaydedildi. Sayfa artık listede ve disk üzerinde kalıcı.";
+    statusText.textContent = "Saved successfully!";
   } catch (error) {
-    statusText.textContent = error.message || "Sunucuya ulaşılamadı. Siteyi app.py ile başlat.";
+    statusText.textContent = error.message || "Can't reach the server. Make sure the server is running.";
   } finally {
     submitButton.disabled = false;
   }
