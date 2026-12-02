@@ -1,4 +1,4 @@
-const form = document.querySelector("#new-blog-form");
+﻿const form = document.querySelector("#new-blog-form");
 const formButton = document.querySelector("#new-blog-button");
 const blogList = document.querySelector("#blog-list");
 const statusText = document.querySelector("#blog-form-status");
@@ -10,7 +10,7 @@ formButton.addEventListener("click", () => {
 });
 
 function showBlog(blog) {
-  // Aynı bağlantının listede iki kez görünmesini engeller.
+  // AynÄ± baÄŸlantÄ±nÄ±n listede iki kez gÃ¶rÃ¼nmesini engeller.
   if ([...blogList.querySelectorAll("a")].some((link) => link.getAttribute("href") === blog.url)) return;
 
   const card = document.createElement("article");
@@ -29,7 +29,7 @@ function showBlog(blog) {
   blogList.prepend(card);
 }
 
-// Sunucudan daha önce kaydedilen yazıları getirir.
+// Sunucudan daha Ã¶nce kaydedilen yazÄ±larÄ± getirir.
 fetch("/api/blogs")
   .then((response) => {
     if (!response.ok) throw new Error("Could not fetch blogs. Make sure the server is running.");
@@ -40,7 +40,7 @@ fetch("/api/blogs")
     statusText.textContent = "GitHub Pages does not run app.py. Blog creation works only while the Python server is running.";
   });
 
-// Formu Python sunucusuna gönderir; sunucu HTML sayfasını diske kaydeder.
+// Formu Python sunucusuna gÃ¶nderir; sunucu HTML sayfasÄ±nÄ± diske kaydeder.
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   submitButton.disabled = true;
@@ -66,4 +66,14 @@ form.addEventListener("submit", async (event) => {
   } finally {
     submitButton.disabled = false;
   }
+});
+const searchInput = document.querySelector("#blog-search");
+
+if (searchInput) searchInput.addEventListener("input", () => {
+  const searchText = searchInput.value.toLowerCase();
+
+  document.querySelectorAll(".blog-card").forEach((card) => {
+    const cardText = card.textContent.toLowerCase();
+    card.hidden = !cardText.includes(searchText);
+  });
 });

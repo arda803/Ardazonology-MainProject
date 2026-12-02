@@ -1,4 +1,4 @@
-body {
+﻿body {
     background-color: #f0f0f0;
     overflow-x: hidden;
     background-image: url("background-pattern.png");
@@ -248,4 +248,86 @@ p {
     color: #333;
     text-align: left;
     line-height: 1.7;
+}
+.tree-about {
+    width: min(90%, 760px);
+    margin: 32px auto;
+}
+.tree-about:hover {
+    transform: scale(1.05);
+    transition: transform 0.8s ease;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    color: #ff0000;
+}
+#back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #557b58;
+    color: white;
+    cursor: pointer;
+}
+#blog-search {
+  display: block;
+  width: min(90%, 620px);
+  box-sizing: border-box;
+  margin: 20px auto;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font: 16px monospace;
+}
+.theme-toggle {
+  margin: 6px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #557b58;
+  color: white;
+  font: 14px monospace;
+  cursor: pointer;
+}
+
+body.dark-mode {
+  background-color: #202820;
+  background-image: none;
+  color: #f2f2f2;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .blog-card,
+body.dark-mode .eco-tip,
+body.dark-mode .new-blog-panel,
+body.dark-mode .cards div {
+  background: #303a30;
+  color: #f2f2f2;
+}
+
+body.dark-mode .title,
+body.dark-mode .about-title,
+body.dark-mode .blog-title1,
+body.dark-mode .description-blog,
+body.dark-mode .eco-tip p,
+body.dark-mode .new-blog-page p,
+body.dark-mode .new-blog-panel form p {
+  color: #f2f2f2;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #557b58;
+  color: white;
+  cursor: pointer;
+}
+
+.back-to-top[hidden] {
+  display: none;
 }

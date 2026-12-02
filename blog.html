@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,7 @@
     <title>BLOGS</title>
 </head>
 <body>
-    <div class="navbar"> <a class="nav-link" href="index.html">Home Page</a> <a class="nav-link" href="about.html">About</a></div>
+    <div class="navbar"> <a class="nav-link" href="index.html">Home Page</a> <a class="nav-link" href="about.html">About</a> <button class="theme-toggle" type="button">Dark mode</button> </div>
     <h1 class="title">BLOGS</h1>
     <p class="description-blog">In this section, I am going to write all my blogs and share my thoughts with y'all. <br> I am so excited to share my thoughts with you <33333 </p>
 <section class="new-blog-panel">
@@ -21,6 +21,12 @@
     <p id="blog-form-status" role="status" aria-live="polite"></p>
   </form>
 </section>
+<input
+  id="blog-search"
+  type="search"
+  placeholder="Search blogs..."
+  aria-label="Search blogs"
+/>
 <div class="blog-list" id="blog-list">
   <article class="blog-card">
     <h2 class="blog-title1">5 Eco-Friendly Habits that You Can Start at Home</h2>
@@ -31,6 +37,10 @@
 
 
 </div>
+<script src="script.js" defer></script>
 <script src="blog.js" defer></script>
+<button class="back-to-top" type="button" aria-label="Back to top" hidden>Back to top</button>
 </body>
 </html>
+
+
