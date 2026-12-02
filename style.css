@@ -189,4 +189,63 @@ p {
 @keyframes letter-wave {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}.blog-list {
+    list-style-type: decimal;
+    padding-left: 20px;
+    font-family: monospace;
+    color: #333;
+    font-size: 18px;
+}
+.new-blog-input {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 16px;
+}
+.new-blog-panel {
+    width: min(90%, 620px);
+    box-sizing: border-box;
+    margin: 24px auto;
+    padding: 18px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+}
+.new-blog-panel > button,
+.new-blog-panel form button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #557b58;
+    color: white;
+    font: 16px monospace;
+    cursor: pointer;
+}
+.new-blog-panel form {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+}
+.new-blog-panel input,
+.new-blog-panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: 16px monospace;
+}
+.new-blog-panel form p {
+    color: #333;
+}
+.new-blog-page {
+    width: min(90%, 760px);
+    margin: 32px auto;
+}
+.new-blog-page p {
+    color: #333;
+    text-align: left;
+    line-height: 1.7;
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,16 +10,27 @@
     <div class="navbar"> <a class="nav-link" href="index.html">Home Page</a> <a class="nav-link" href="about.html">About</a></div>
     <h1 class="title">BLOGS</h1>
     <p class="description-blog">In this section, I am going to write all my blogs and share my thoughts with y'all. <br> I am so excited to share my thoughts with you <33333 </p>
-<div class="blog-list">
-
+<section class="new-blog-panel">
+  <button id="new-blog-button" type="button">Yeni blog yazısı</button>
+  <form id="new-blog-form" hidden>
+    <label for="blog-title">Başlık</label>
+    <input id="blog-title" name="title" maxlength="120" required>
+    <label for="blog-content">Yazı</label>
+    <textarea id="blog-content" name="content" rows="8" required></textarea>
+    <button id="submit-blog-button" type="submit">Yazıyı kaydet</button>
+    <p id="blog-form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<div class="blog-list" id="blog-list">
   <article class="blog-card">
-    <h2 class="blog-title1">Evde Başlayabileceğin 5 Çevre Dostu Alışkanlık</h2>
-    <p class="blog-description1">Günlük hayatında doğayı korumak için uygulayabileceğin basit öneriler.</p>
-    <a class="blog-link1" href="yazi1.html">Devamını oku</a>
+    <h2 class="blog-title1">5 Eco-Friendly Habits that You Can Start at Home</h2>
+    <p class="blog-description1">Simple tips to help you protect the environment in your daily life.</p>
+    <a class="blog-link1" href="yazi1.html">Read More</a>
   </article>
 
 
 
 </div>
-    </body>
+<script src="blog.js" defer></script>
+</body>
 </html>
