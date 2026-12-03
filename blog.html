@@ -14,16 +14,11 @@
     <section class="new-blog-panel">
   <button id="new-blog-button" type="button">New Blog</button>
   <form id="new-blog-form" hidden>
-    <input id="editing-blog-url" name="url" type="hidden">
     <label for="blog-title">Title</label>
     <input id="blog-title" name="title" maxlength="120" required>
     <label for="blog-content">Content</label>
     <textarea id="blog-content" name="content" rows="8" required></textarea>
-    <label for="blog-cover">Cover image (optional)</label>
-    <input id="blog-cover" name="cover" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
-    <img id="blog-cover-preview" class="blog-cover-preview" alt="Cover preview" hidden>
     <button id="submit-blog-button" type="submit">Save Blog</button>
-    <button id="cancel-edit-button" type="button" hidden>Cancel edit</button>
     <p id="blog-form-status" role="status" aria-live="polite"></p>
   </form>
 </section>
