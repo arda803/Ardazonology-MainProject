@@ -9,15 +9,21 @@
 <body>
     <div class="navbar"> <a class="nav-link" href="index.html">Home Page</a> <a class="nav-link" href="about.html">About</a> <button class="theme-toggle" type="button">Dark mode</button> </div>
     <h1 class="title">BLOGS</h1>
-    <p class="description-blog">In this section, I am going to write all my blogs and share my thoughts with y'all. <br> I am so excited to share my thoughts with you <33333 </p>
-<section class="new-blog-panel">
+    <p class="description-blog">Welcome to blog section. Here you can find all my latest blogs and articles.</p>
+<div>
+    <section class="new-blog-panel">
   <button id="new-blog-button" type="button">New Blog</button>
   <form id="new-blog-form" hidden>
+    <input id="editing-blog-url" name="url" type="hidden">
     <label for="blog-title">Title</label>
     <input id="blog-title" name="title" maxlength="120" required>
     <label for="blog-content">Content</label>
     <textarea id="blog-content" name="content" rows="8" required></textarea>
+    <label for="blog-cover">Cover image (optional)</label>
+    <input id="blog-cover" name="cover" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+    <img id="blog-cover-preview" class="blog-cover-preview" alt="Cover preview" hidden>
     <button id="submit-blog-button" type="submit">Save Blog</button>
+    <button id="cancel-edit-button" type="button" hidden>Cancel edit</button>
     <p id="blog-form-status" role="status" aria-live="polite"></p>
   </form>
 </section>
@@ -27,6 +33,8 @@
   placeholder="Search blogs..."
   aria-label="Search blogs"
 />
+
+</div>
 <div class="blog-list" id="blog-list">
   <article class="blog-card">
     <h2 class="blog-title1">5 Eco-Friendly Habits that You Can Start at Home</h2>

@@ -35,6 +35,32 @@ p {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+.blog-card-cover,
+.generated-blog-cover {
+    display: block;
+    width: min(100%, 520px);
+    max-height: 280px;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    border-radius: 8px;
+}
+.blog-edit-button,
+#cancel-edit-button {
+    margin: 12px 6px 0;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #557b58;
+    color: white;
+    font: 14px monospace;
+    cursor: pointer;
+}
+.blog-cover-preview {
+    width: min(100%, 360px);
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
 .blog-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
