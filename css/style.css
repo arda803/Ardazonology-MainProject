@@ -1,7 +1,7 @@
 ﻿body {
     background-color: #f0f0f0;
     overflow-x: hidden;
-    background-image: url("background-pattern.png");
+    background-image: url("../images/background-pattern.png");
     background-size: cover;
     background-position: center;
     background-repeat: repeat;
@@ -61,6 +61,7 @@ p {
     color: #ff0000;
 }
 .navbar {
+    position: relative;
     background-color: #ffffff97;
     color: rgba(0, 255, 30, 0.322);
     padding: 10px;
@@ -70,7 +71,11 @@ p {
     text-decoration: none;
     transition: background-color 0.3s ease;
 }
-
+.navbar img {
+    position: absolute;
+    left: 20px;
+    bottom: 0px;
+}
 .flower-image {
     display: inline-block;
     margin: 0 auto;
@@ -208,10 +213,11 @@ p {
 .tree-about {
     width: min(90%, 760px);
     margin: 32px auto;
+    transition: transform 0.3s ease-in-out;
 }
 .tree-about:hover {
     transform: scale(1.05);
-    transition: transform 0.8s ease;
+    transition: transform 0.8s ease-in-out;
     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
     color: #ff0000;
 }
