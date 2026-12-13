@@ -20,3 +20,10 @@ I will use Python to power the website and display content on its pages. Initial
 - Suggested measures to address environmental problems.
 - A small eco tips section.
 - About page.
+
+## Running locally
+From the project folder, run:
+
+```bash
+python app.py
+```
