@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate annual emissions from your food, travel, home energy and purchases.">
+  <title>Carbon Footprint Calculator — Ardazonology</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" href="../images/logo.png">
+</head>
+<body class="calculator-page">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="../index.html"><img src="../images/logo.png" alt="Ardazonology home" width="50" height="50"></a>
+    <a class="nav-link" href="../index.html">Home</a>
+    <a class="nav-link" href="blog.html">Blogs</a>
+    <a class="nav-link" href="carbon-footprint.html" aria-current="page">Carbon Calculator</a>
+  </nav>
+  <main class="carbon-calculator">
+    <h1 class="title">Carbon Footprint Calculator</h1>
+    <p class="calculator-intro">Estimate your annual emissions from food, travel, home energy and selected purchases.</p>
+    <p id="calculator-help" hidden>Open the calculator through the local Python server to get a result. <a href="http://127.0.0.1:8765/calculator">Open local calculator</a>.</p>
+    <form id="carbon-form" novalidate hidden>
+      <div class="question-progress">
+        <label for="question-progress-bar" id="question-count"></label>
+        <progress id="question-progress-bar"></progress>
+      </div>
+      <section class="question-step" data-step="diet" data-topic="Food" hidden>
+        <h2 id="question-diet" tabindex="-1">What does a typical week of eating look like?</h2>
+        <select name="diet" aria-labelledby="question-diet" required>
+          <option value="">Choose an answer</option>
+          <option value="plant">Vegan</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="fish">I eat fish but no other meat</option>
+          <option value="low-meat">I eat a little meat, less than 50 g a day</option>
+          <option value="medium-meat">I eat meat regularly, about 50 to 99 g a day</option>
+          <option value="high-meat">I eat meat most days, about 100 g a day or more</option>
+        </select>
+      </section>
+      <section class="question-step" data-step="foodWastePercent" data-topic="Food" hidden>
+        <h2 id="question-foodWastePercent" tabindex="-1">How much of the food you buy goes uneaten?</h2>
+        <select name="foodWastePercent" aria-labelledby="question-foodWastePercent" required>
+          <option value="">Choose an answer</option>
+          <option value="0">Almost none</option>
+          <option value="10">About a tenth</option>
+          <option value="25">About a quarter</option>
+          <option value="50">About half</option>
+        </select>
+      </section>
+      <section class="question-step" data-step="daysPerWeek" data-topic="Travel" hidden>
+        <h2 id="question-daysPerWeek" tabindex="-1">How many days a week do you make your usual round trip?</h2>
+        <p class="result-note" id="hint-daysPerWeek">Think about your most regular trip, such as work or school. Enter 0 if you have no regular trip.</p>
+        <input name="daysPerWeek" type="number" min="0" max="7" step="1"
+          aria-labelledby="question-daysPerWeek" aria-describedby="hint-daysPerWeek" required>
+      </section>
+      <section class="question-step" data-step="route" data-topic="Travel" hidden>
+        <h2 id="question-route" tabindex="-1">How do you get there?</h2>
+        <p class="result-note">Enter the minutes spent on each ride in one direction. Add each bus or metro transfer as a separate ride.</p>
+        <fieldset id="route-fields">
+          <legend>One-way route</legend>
+          <div class="route-leg">
+            <div class="calculator-fields">
+              <label>Transport type
+                <select name="mode" required>
+                  <option value="">Choose transport</option>
+                  <option value="active">Walking or cycling</option>
+                  <option value="car">Car</option>
+                  <option value="bus">Bus</option>
+                  <option value="metro">Metro / subway</option>
+                  <option value="train">Train</option>
+                  <option value="motorcycle">Motorcycle</option>
+                </select>
+              </label>
+              <label>Minutes one way for this ride
+                <input name="minutes" type="number" min="1" max="600" step="1" required>
+              </label>
+            </div>
+          </div>
+          <button class="add-leg" id="add-leg" type="button">Add a transfer</button>
+        </fieldset>
+      </section>
+      <section class="question-step" data-step="extraCarHours" data-topic="Travel" hidden>
+        <h2 id="question-extraCarHours" tabindex="-1">How many hours a week do you spend in a car on other trips?</h2>
+        <p class="result-note" id="hint-extraCarHours">Include errands and leisure. Leave out the regular trip you already entered. Enter 0 if none.</p>
+        <input name="extraCarHours" type="number" min="0" max="168" step="0.5"
+          aria-labelledby="question-extraCarHours" aria-describedby="hint-extraCarHours" required>
+      </section>
+      <section class="question-step" data-step="shortFlights" data-topic="Travel" hidden>
+        <h2 id="question-shortFlights" tabindex="-1">How many short return flights did you take in the last year?</h2>
+        <p class="result-note" id="hint-shortFlights">Count trips under about four hours each way. A one-way flight counts as half a return trip.</p>
+        <input name="shortFlights" type="number" min="0" max="200" step="0.5"
+          aria-labelledby="question-shortFlights" aria-describedby="hint-shortFlights" required>
+      </section>
+      <section class="question-step" data-step="longFlights" data-topic="Travel" hidden>
+        <h2 id="question-longFlights" tabindex="-1">How many long return flights did you take in the last year?</h2>
+        <p class="result-note" id="hint-longFlights">Count trips lasting about four hours or more each way. A one-way flight counts as half a return trip.</p>
+        <input name="longFlights" type="number" min="0" max="200" step="0.5"
+          aria-labelledby="question-longFlights" aria-describedby="hint-longFlights" required>
+      </section>
+      <section class="question-step" data-step="dwelling" data-topic="Home" hidden>
+        <h2 id="question-dwelling" tabindex="-1">What kind of home do you live in?</h2>
+        <select name="dwelling" aria-labelledby="question-dwelling" required>
+          <option value="">Choose an answer</option>
+          <option value="flat">Flat or apartment</option>
+          <option value="attached">Terraced or semi-detached house</option>
+          <option value="detached">Detached house</option>
+        </select>
+      </section>
+      <section class="question-step" data-step="householdSize" data-topic="Home" hidden>
+        <h2 id="question-householdSize" tabindex="-1">How many people live in your home?</h2>
+        <p class="result-note" id="hint-householdSize">Include yourself. The estimate divides shared home emissions by this number.</p>
+        <input name="householdSize" type="number" min="1" max="50" step="1"
+          aria-labelledby="question-householdSize" aria-describedby="hint-householdSize" required>
+      </section>
+      <section class="question-step" data-step="heating" data-topic="Home" hidden>
+        <h2 id="question-heating" tabindex="-1">How is your home mainly heated?</h2>
+        <select name="heating" aria-labelledby="question-heating" required>
+          <option value="">Choose an answer</option>
+          <option value="gas">Natural gas</option>
+          <option value="heat-pump">Heat pump</option>
+          <option value="electric">Electric heaters or radiators</option>
+          <option value="oil">Heating oil</option>
+          <option value="other">Another system</option>
+          <option value="unsure">I am not sure</option>
+        </select>
+      </section>
+      <section class="question-step" data-step="insulation" data-topic="Home" hidden>
+        <h2 id="question-insulation" tabindex="-1">How well does your home hold heat in winter?</h2>
+        <select name="insulation" aria-labelledby="question-insulation" required>
+          <option value="">Choose an answer</option>
+          <option value="good">It stays warm for a long time</option>
+          <option value="some">It cools down gradually</option>
+          <option value="poor">It loses heat quickly or feels draughty</option>
+          <option value="unsure">I am not sure</option>
+        </select>
+      </section>
+      <section class="question-step" data-step="clothes" data-topic="Purchases" hidden>
+        <h2 id="question-clothes" tabindex="-1">How many new items of clothing did you buy in the last year?</h2>
+        <p class="result-note" id="hint-clothes">A rough count is fine. Enter 0 if none.</p>
+        <input name="clothes" type="number" min="0" max="1000" step="1"
+          aria-labelledby="question-clothes" aria-describedby="hint-clothes" required>
+      </section>
+      <section class="question-step" data-step="electronics" data-topic="Purchases" hidden>
+        <h2 id="question-electronics" tabindex="-1">How many new electronic devices did you buy in the last year?</h2>
+        <p class="result-note" id="hint-electronics">Think phones, computers, tablets and similar devices. Enter 0 if none.</p>
+        <input name="electronics" type="number" min="0" max="100" step="1"
+          aria-labelledby="question-electronics" aria-describedby="hint-electronics" required>
+      </section>
+      <section class="question-step" data-step="furniture" data-topic="Purchases" hidden>
+        <h2 id="question-furniture" tabindex="-1">How many large pieces of new furniture did you buy in the last year?</h2>
+        <p class="result-note" id="hint-furniture">Think beds, sofas, wardrobes or tables. Enter 0 if none.</p>
+        <input name="furniture" type="number" min="0" max="100" step="1"
+          aria-labelledby="question-furniture" aria-describedby="hint-furniture" required>
+      </section>
+      <div class="question-actions">
+        <button class="add-leg" id="previous-question" type="button">Back</button>
+        <button class="calculate-button" id="continue-question" type="submit">Next</button>
+      </div>
+      <p id="calculator-status" role="status"></p>
+    </form>
+    <noscript>This questionnaire needs JavaScript to show one question at a time.</noscript>
+    <section class="calculator-result" id="calculator-result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" tabindex="-1"><span id="annual-kg"></span> kg CO₂e <span class="result-period">per year</span></h2>
+      <dl class="footprint-breakdown">
+        <dt>Food</dt><dd data-category="food"></dd>
+        <dt>Travel</dt><dd data-category="travel"></dd>
+        <dt>Home energy</dt><dd data-category="home"></dd>
+        <dt>Purchases</dt><dd data-category="shopping"></dd>
+      </dl>
+      <button class="add-leg" id="edit-answers" type="button">Back to answers</button>
+    </section>
+    <details class="footprint-method">
+      <summary>How this estimate works</summary>
+      <p class="result-note">The four topics follow the <a href="https://www.wwf.org.uk/sites/default/files/2022-05/WWFFootprintCalculator-MethodologyDocument-2021.pdf">WWF UK questionnaire structure</a>. Food uses <a href="https://www.nature.com/articles/s43016-023-00795-w">UK diet study averages</a> and estimates additional food bought but uneaten. Travel uses typical speeds and approximate emissions factors. Home energy uses illustrative demand estimates for your home type, heating and insulation, then divides shared emissions equally. Flights use typical distances for each group. Shopping uses illustrative averages for clothes, electronics and furniture.</p>
+      <p class="result-note">The estimate covers the activities entered. Other journeys, public services and many purchases are outside its scope. Local energy supply, vehicle occupancy and what you buy can change the result.</p>
+    </details>
+  </main>
+  <script src="../js/carbon-calculator.js" defer></script>
+</body>
+</html>
