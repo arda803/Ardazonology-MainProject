@@ -56,28 +56,3 @@ if (tipText && newTipButton) {
   showEcoTip();
 }
 
-document.querySelectorAll(".theme-toggle").forEach((themeButton) => {
-  const savedTheme = localStorage.getItem("theme");
-  document.body.classList.toggle("dark-mode", savedTheme === "dark");
-  themeButton.textContent = savedTheme === "dark" ? "Light mode" : "Dark mode";
-
-  themeButton.addEventListener("click", () => {
-    const isDarkMode = document.body.classList.toggle("dark-mode");
-    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
-    document.querySelectorAll(".theme-toggle").forEach((button) => {
-      button.textContent = isDarkMode ? "Light mode" : "Dark mode";
-    });
-  });
-});
-
-const topButton = document.querySelector(".back-to-top");
-if (topButton) {
-  const updateTopButton = () => {
-    topButton.hidden = window.scrollY < 300;
-  };
-  window.addEventListener("scroll", updateTopButton);
-  updateTopButton();
-  topButton.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
