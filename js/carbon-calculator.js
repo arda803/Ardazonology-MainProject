@@ -113,6 +113,13 @@ back.addEventListener("click", () => {
   show(visibleSteps[visibleSteps.indexOf(question) - 1]);
 });
 document.querySelector("#edit-answers").addEventListener("click", () => show(question));
+document.querySelector("#restart-questionnaire").addEventListener("click", () => {
+  form.reset();
+  routeLegs().slice(1).forEach(leg => leg.remove());
+  addLeg.disabled = false;
+  help.hidden = true;
+  show(steps[0]);
+});
 
 form.addEventListener("submit", async event => {
   event.preventDefault();

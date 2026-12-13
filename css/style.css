@@ -272,4 +272,5 @@ p {
 .question-actions { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
 .question-actions .calculate-button { width: auto; min-width: 7rem; }
 .question-actions .add-leg:disabled { opacity: .45; }
-#edit-answers { margin-top: .8rem; }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: .8rem; }
+.result-actions .calculate-button { width: auto; }
